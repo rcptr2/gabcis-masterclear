@@ -15,10 +15,17 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows x64
+          # PROBE (temporary): windows-latest moved to Visual Studio 2026 in
+          # June 2026, so the pinned "Visual Studio 17 2022" generator finds
+          # nothing. Testing both candidates in one run before committing.
+          - name: Windows x64 (VS2026 default generator)
             os: windows-latest
+            cmake_args: -A x64
+            artifact: windows-x64-vs2026
+          - name: Windows x64 (pinned VS2022 image)
+            os: windows-2022
             cmake_args: -G "Visual Studio 17 2022" -A x64
-            artifact: windows-x64
+            artifact: windows-x64-vs2022
           # macos-13 was retired in December 2025. macos-15 is an arm64
           # runner; CMAKE_OSX_ARCHITECTURES cross-compiles the Intel slice.
           - name: macOS Intel (cross-compiled)
