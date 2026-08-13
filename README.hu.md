@@ -9,6 +9,10 @@
 
 🇬🇧 *English documentation: [README.md](README.md)*
 
+![A Gabci's MasterClear kezelőfelülete](docs/images/masterclear-ui.png)
+
+*A spektrumkijelző a bemenetet (szürke) és a feldolgozott kimenetet (türkiz) veti össze; az árnyékolt sávok a Sub Focus és a De-Mud tartományát jelölik.*
+
 A MasterClear egy háromfokozatú masterelő processzor, [JUCE](https://juce.com) alapon. Azt a három
 problémát célozza, ami a legtöbb mixet visszatartja a kész hangzástól — az elkent sztereó szubbasszust,
 a besűrűsödő alsó-közép tartományt, és azokat a tranziens csúcsokat, amelyek túl nagy munkára
@@ -127,6 +131,30 @@ CHANGELOG.md     Fejlesztési előzmények
 
 0.1.0-s verzió. A főverzió `0` marad, amíg a blueprint teljesen meg nem valósul, és a plugin át nem
 esik egy teljes DAW-tesztkörön; a részletek a [CHANGELOG.md](CHANGELOG.md)-ben.
+
+## Teljesítmény
+
+![FL Studio plugin-teljesítménymérő](docs/images/performance-monitor.png)
+
+FL Studio 2026-ban mérve, Windows 11 x64 alatt, egy ASUS ZenBook 13-on, Intel
+Core i7-1065G7 processzorral — ez egy alacsony fogyasztású, négymagos laptop-CPU,
+nem munkaállomás. Mind a hét plugin egyszerre futott ugyanabban a projektben, két
+gyári Image-Line pluginnal együtt, viszonyítási alapnak. A számok az FL Studio
+sajátjai, *Reset on transport* bekapcsolva, hogy az egyszeri indulási tüskék
+kimaradjanak.
+
+| Plugin | CPU % | Time | Peak |
+|---|---:|---:|---:|
+| Gabci's AeroDynamics Pro | 17 | 251 | 353 |
+| FLEX Bass *(Image-Line, viszonyítás)* | 9 | 125 | 275 |
+| **Gabci's MasterClear** | **4** | **53** | **264** |
+| Gabci's SmartMask Network *(1. példány)* | 3 | 43 | 554 |
+| Gabci's PhaseLock Sub | 3 | 41 | 1306 |
+| Emphasizer *(Image-Line, viszonyítás)* | 2 | 34 | 117 |
+| Gabci's Acoustic Cloak | 2 | 36 | 191 |
+| Gabci's MorphicPhaser | 2 | 27 | 152 |
+| Gabci's SmartMask Network *(2. példány)* | 1 | 16 | 498 |
+| Gabci's SpectralCarve Pro | 1 | 19 | 751 |
 
 ## Licenc
 

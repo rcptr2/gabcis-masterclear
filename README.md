@@ -9,6 +9,10 @@
 
 🇭🇺 *A magyar leírás: [README.hu.md](README.hu.md)*
 
+![Gabci's MasterClear user interface](docs/images/masterclear-ui.png)
+
+*The spectrum display comparing input (grey) with the processed output (teal); shaded bands mark the Sub Focus and De-Mud regions.*
+
 MasterClear is a three-stage mastering processor built with [JUCE](https://juce.com). It targets the
 three problems that most often keep a mix from sounding finished — a smeared stereo sub, a muddy
 low-mid build-up, and transient peaks that force the limiter to work too hard — and solves each with
@@ -127,6 +131,29 @@ CHANGELOG.md     Development history
 
 Version 0.1.0. The major version stays at `0` until the blueprint is fully realised and the plug-in
 has been through a complete DAW test pass; see [CHANGELOG.md](CHANGELOG.md) for the detail.
+
+## Performance
+
+![FL Studio plug-in performance monitor](docs/images/performance-monitor.png)
+
+Measured in FL Studio 2026 on Windows 11 x64, on an ASUS ZenBook 13 with an Intel
+Core i7-1065G7 — a low-power four-core laptop CPU, not a workstation. All seven
+plug-ins ran simultaneously in the same project, with two stock Image-Line plug-ins
+included for reference. The figures are FL Studio's own, captured with
+*Reset on transport* enabled so that one-off initialisation spikes are excluded.
+
+| Plug-in | CPU % | Time | Peak |
+|---|---:|---:|---:|
+| Gabci's AeroDynamics Pro | 17 | 251 | 353 |
+| FLEX Bass *(Image-Line, reference)* | 9 | 125 | 275 |
+| **Gabci's MasterClear** | **4** | **53** | **264** |
+| Gabci's SmartMask Network *(instance 1)* | 3 | 43 | 554 |
+| Gabci's PhaseLock Sub | 3 | 41 | 1306 |
+| Emphasizer *(Image-Line, reference)* | 2 | 34 | 117 |
+| Gabci's Acoustic Cloak | 2 | 36 | 191 |
+| Gabci's MorphicPhaser | 2 | 27 | 152 |
+| Gabci's SmartMask Network *(instance 2)* | 1 | 16 | 498 |
+| Gabci's SpectralCarve Pro | 1 | 19 | 751 |
 
 ## Licence
 
